@@ -90,6 +90,7 @@
         .mx-auto { margin-left: auto; margin-right: auto; }
         .mt-0\.5 { margin-top: 0.125rem; }
         .mt-1 { margin-top: 0.25rem; }
+        .mt-1\.5 { margin-top: 0.375rem; }
         .mt-2 { margin-top: 0.5rem; }
         .mt-3 { margin-top: 0.75rem; }
         .mt-4 { margin-top: 1rem; }
@@ -98,12 +99,14 @@
         .mb-2 { margin-bottom: 0.5rem; }
         .mb-3 { margin-bottom: 0.75rem; }
         .mb-6 { margin-bottom: 1.5rem; }
+        .ml-auto { margin-left: auto; }
         .space-x-1 > * + * { margin-left: 0.25rem; }
         .space-y-1 > * + * { margin-top: 0.25rem; }
         .space-y-1\.5 > * + * { margin-top: 0.375rem; }
         .space-y-2 > * + * { margin-top: 0.5rem; }
         .space-y-2\.5 > * + * { margin-top: 0.625rem; }
         .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-3\.5 > * + * { margin-top: 0.875rem; }
         .space-y-4 > * + * { margin-top: 1rem; }
         .space-y-5 > * + * { margin-top: 1.25rem; }
         .space-y-6 > * + * { margin-top: 1.5rem; }
@@ -117,11 +120,13 @@
         .w-9 { width: 2.25rem; } .h-9 { height: 2.25rem; }
         .w-10 { width: 2.5rem; } .h-10 { height: 2.5rem; }
         .w-12 { width: 3rem; } .h-12 { height: 3rem; }
+        .w-14 { width: 3.5rem; } .h-14 { height: 3.5rem; }
         .w-16 { width: 4rem; } .h-16 { height: 4rem; }
         .w-full { width: 100%; }
         .h-full { height: 100%; }
         .min-w-0 { min-width: 0; }
         .min-h-screen { min-height: 100vh; }
+        .max-w-xs { max-width: 20rem; }
         .max-w-sm { max-width: 24rem; }
         .max-w-md { max-width: 28rem; }
         .max-w-2xl { max-width: 42rem; }
@@ -144,6 +149,8 @@
         .z-30 { z-index: 30; }
         .z-40 { z-index: 40; }
         .z-50 { z-index: 50; }
+        .z-\[90\] { z-index: 90; }
+        .z-\[95\] { z-index: 95; }
         .z-\[100\] { z-index: 100; }
 
         .text-left { text-align: left; }
@@ -166,6 +173,8 @@
         .font-extrabold { font-weight: 800; }
         .uppercase { text-transform: uppercase; }
         .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .tracking-\[0\.5em\] { letter-spacing: 0.5em; }
         .leading-snug { line-height: 1.375; }
         .leading-relaxed { line-height: 1.625; }
         .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -180,6 +189,8 @@
         .bg-slate-800 { background-color: #1e293b; }
         .bg-slate-900 { background-color: #0f172a; }
         .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.65); }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.82); }
         .bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.96); }
         .bg-indigo-50 { background-color: #eef2ff; }
         .bg-indigo-50\/70 { background-color: rgba(238, 242, 255, 0.7); }
@@ -216,6 +227,7 @@
         .text-emerald-700 { color: #047857; }
         .text-amber-600 { color: #d97706; }
         .text-amber-700 { color: #b45309; }
+        .text-amber-800 { color: #92400e; }
         .text-rose-600 { color: #e11d48; }
         .text-rose-700 { color: #be123c; }
 
@@ -233,6 +245,7 @@
         .border-slate-200\/90 { border-color: rgba(226, 232, 240, 0.9); }
         .border-slate-300 { border-color: #cbd5e1; }
         .border-indigo-200 { border-color: #c7d2fe; }
+        .border-indigo-300 { border-color: #a5b4fc; }
         .border-indigo-600 { border-color: #4f46e5; }
         .border-amber-200 { border-color: #fde68a; }
         .border-rose-200 { border-color: #fecdd3; }
@@ -332,29 +345,29 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-700">
+<body class="bg-slate-50 text-slate-800 antialiased">
 
     <!-- ==================== LICENSE ACTIVATION LOCK SCREEN ==================== -->
-    <div id="license-lock-screen" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6">
+    <div id="license-lock-screen" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
             <div class="text-center space-y-2">
                 <div class="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-3xl mx-auto shadow-lg">
                     🔐
                 </div>
-                <h2 class="text-2xl font-extrabold text-slate-900">Aktivasi Lisensi Aplikasi</h2>
+                <h2 class="text-xl font-extrabold text-slate-900">Aktivasi Lisensi Aplikasi</h2>
                 <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                    Masukkan <strong>Nama Usaha/Toko</strong> dan <strong>Kode Lisensi Resmi</strong> yang Anda dapatkan dari penyedia aplikasi untuk membuka akses penuh.
+                    Masukkan <strong>Nama Usaha / Toko</strong> dan <strong>Kode Lisensi</strong> resmi untuk membuka akses penuh aplikasi kasir.
                 </p>
             </div>
 
             <form onsubmit="verifyAndActivateLicense(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Nama Usaha / Toko (Sesuai Pendaftaran)</label>
-                    <input type="text" id="lic-input-store" required placeholder="Contoh: Kopi Kenangan Senja" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Usaha / Toko</label>
+                    <input type="text" id="lic-input-store" required placeholder="Sesuai yang terdaftar di lisensi" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Pilih Bidang Usaha</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Bidang Usaha (Template Produk)</label>
                     <select id="lic-input-business-type" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <option value="cafe">☕ Kafe, Resto & Kuliner</option>
                         <option value="bengkel">🔧 Bengkel Motor / Mobil & Sparepart</option>
@@ -364,15 +377,15 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Kode Lisensi Aktivasi</label>
-                    <input type="text" id="lic-input-key" required placeholder="Contoh: KPRO-XXXX-XXXX-XXXX" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-mono uppercase tracking-wider font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Kode Lisensi</label>
+                    <input type="text" id="lic-input-key" required placeholder="Contoh: KPRO-XXXX-XXXX-XXXX" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-mono font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <div id="lic-error-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold text-center">
-                    Kode lisensi tidak valid atau tidak cocok dengan nama toko!
+                    ❌ Kode lisensi tidak cocok dengan Nama Usaha tersebut. Pastikan penulisan huruf & spasi sesuai.
                 </div>
 
-                <button type="submit" class="btn-primary w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition text-sm">
+                <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition text-sm">
                     🔓 Aktifkan Aplikasi Sekarang
                 </button>
             </form>
@@ -381,6 +394,53 @@
                 <p class="text-[11px] text-slate-400">
                     Lisensi berlaku selamanya di perangkat ini & berjalan 100% offline.
                 </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CLOUD ACCOUNT LOGIN / REGISTER MODAL ==================== -->
+    <div id="cloud-auth-modal" class="fixed inset-0 z-[95] bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">☁️</span>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Akun Cloud Multi-Perangkat</h3>
+                        <p class="text-[11px] text-slate-500">Login dari HP/Laptop mana saja, data otomatis sinkron</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCloudAuthModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button type="button" id="auth-tab-login" onclick="switchCloudAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition">
+                    Masuk (Login)
+                </button>
+                <button type="button" id="auth-tab-register" onclick="switchCloudAuthMode('register')" class="py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                    Daftar Akun Baru
+                </button>
+            </div>
+
+            <form onsubmit="handleCloudAuthSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Email Usaha / Pemilik</label>
+                    <input type="email" id="cloud-auth-email" required placeholder="contoh: kopisenja@gmail.com" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Password (Min. 6 Karakter)</label>
+                    <input type="password" id="cloud-auth-password" required minlength="6" placeholder="••••••" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div id="cloud-auth-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold text-center"></div>
+
+                <button type="submit" id="cloud-auth-submit-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition text-sm">
+                    ☁️ Masuk & Sinkronkan Data
+                </button>
+            </form>
+
+            <div class="p-3 bg-indigo-50/70 rounded-xl border border-indigo-100 text-[11px] text-indigo-800 leading-relaxed">
+                <strong>💡 Cara Kerja:</strong> Data toko Anda tetap tersimpan di HP ini (bisa dipakai offline), dan otomatis ter-backup ke Cloud setiap kali ada internet sehingga bisa dibuka di HP/Laptop lain dengan Email & Password yang sama.
             </div>
         </div>
     </div>
@@ -435,10 +495,12 @@
                     <button onclick="switchTab('reports')" id="tab-btn-reports" class="nav-btn flex-1 lg:flex-none flex items-center justify-center lg:justify-start gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
                         <span>📊</span>
                         <span>Laporan & COD</span>
+                        <span id="lock-badge-reports" class="text-[11px] ml-auto">🔒</span>
                     </button>
                     <button onclick="switchTab('settings')" id="tab-btn-settings" class="nav-btn flex-1 lg:flex-none flex items-center justify-center lg:justify-start gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
                         <span>⚙️</span>
                         <span>Toko & App</span>
+                        <span id="lock-badge-settings" class="text-[11px] ml-auto">🔒</span>
                     </button>
                 </nav>
             </div>
@@ -446,14 +508,17 @@
             <!-- Offline Status Box -->
             <div class="hidden lg:block p-4 m-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">100% Mode Offline</span>
-                    <span class="text-indigo-600 text-xs font-bold">✓</span>
+                    <span id="sidebar-sync-badge" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">☁️ Cloud + Offline</span>
+                    <span class="text-emerald-600 text-xs font-bold">✓</span>
                 </div>
-                <p id="offline-cache-status-text" class="text-xs text-slate-500 leading-relaxed">
-                    Data tersimpan otomatis di memori perangkat tanpa butuh internet.
+                <p id="sidebar-cloud-user-label" class="text-xs font-semibold text-slate-700 truncate">
+                    Belum login akun cloud
                 </p>
-                <button onclick="downloadStandaloneOfflineApp()" class="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                    <span>💾</span> Simpan File Offline
+                <p id="offline-cache-status-text" class="text-[11px] text-slate-500 leading-relaxed">
+                    Login email agar data bisa dibuka dari HP/Laptop mana saja.
+                </p>
+                <button id="sidebar-cloud-btn" onclick="openCloudAuthModal()" class="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                    <span>🔐</span> Login / Sinkron Cloud
                 </button>
             </div>
         </aside>
@@ -761,21 +826,24 @@
                     <!-- Install & Download Standalone Offline App Card -->
                     <div class="card-box bg-gradient-to-r from-indigo-600 to-violet-600 text-white p-6 rounded-2xl shadow-md space-y-4">
                         <div class="space-y-1">
-                            <span class="text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">100% Tanpa Kuota & Wi-Fi</span>
-                            <h3 class="text-lg font-bold">Pasang Aplikasi / Unduh Paket Hosting</h3>
-                            <p class="text-xs text-indigo-100 leading-relaxed">
-                                Jika Anda memakai Netlify/Vercel dan muncul pesan <em>"Web apps tidak ditemukan"</em>, klik <strong>"📦 Unduh 3 File Hosting PWA"</strong> di bawah lalu upload ke-3 file tersebut bersamaan.
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Multi-Perangkat + 100% Offline</span>
+                            <h3 class="text-lg font-bold">Akun Cloud (Email & Password) & Aplikasi</h3>
+                            <p id="settings-cloud-status-desc" class="text-xs text-indigo-100 leading-relaxed">
+                                Masuk dengan Email & Password agar data produk, stok, dan transaksi tersimpan di cloud dan bisa diakses dari HP/Laptop mana saja.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2.5">
-                            <button type="button" onclick="triggerAppInstall()" class="px-4 py-2.5 bg-white text-indigo-700 hover:bg-indigo-50 font-bold rounded-xl text-xs shadow-md transition">
+                            <button type="button" id="settings-cloud-action-btn" onclick="openCloudAuthModal()" class="px-4 py-2.5 bg-white text-indigo-700 hover:bg-indigo-50 font-bold rounded-xl text-xs shadow-md transition">
+                                🔐 Login / Daftar Akun Cloud
+                            </button>
+                            <button type="button" id="settings-cloud-logout-btn" onclick="logoutCloudAccount()" class="hidden px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs shadow-md transition">
+                                Keluar Akun Cloud
+                            </button>
+                            <button type="button" onclick="triggerAppInstall()" class="px-4 py-2.5 bg-indigo-900 hover:bg-slate-900 text-white font-bold rounded-xl text-xs shadow-md transition">
                                 📲 Instal ke Layar Utama
                             </button>
-                            <button type="button" onclick="downloadStandaloneOfflineApp()" class="px-4 py-2.5 bg-indigo-900 hover:bg-slate-900 text-white font-bold rounded-xl text-xs shadow-md transition">
-                                💾 Unduh File Offline (.HTML)
-                            </button>
                             <button type="button" onclick="downloadPwaHostingBundle()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md transition">
-                                📦 Unduh 3 File Hosting PWA (index + manifest + sw)
+                                📦 Unduh 3 File Hosting PWA
                             </button>
                         </div>
                     </div>
@@ -840,6 +908,45 @@
                             </button>
                         </div>
                     </form>
+
+                    <!-- Dual PIN Security Settings (Owner & Staff Product PIN) -->
+                    <div class="card-box bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div>
+                                <h3 class="font-bold text-slate-800">🔐 Pengaturan PIN Keamanan (Owner & Staf)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Pisahkan akses pemilik usaha dengan akses tambah/edit produk oleh karyawan.</p>
+                            </div>
+                            <button type="button" onclick="lockOwnerSessionNow()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold rounded-lg text-xs transition">
+                                🔒 Kunci Sesi Owner
+                            </button>
+                        </div>
+
+                        <form onsubmit="savePinSecuritySettings(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-3.5 bg-indigo-50/70 rounded-xl border border-indigo-200 space-y-2">
+                                    <label class="block text-xs font-bold text-indigo-900 uppercase">👑 PIN Khusus Owner (4-6 Angka)</label>
+                                    <input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="setting-owner-pin" required placeholder="1234" class="w-full px-3.5 py-2 bg-white border border-indigo-300 rounded-lg text-sm font-mono font-bold tracking-widest">
+                                    <p class="text-[11px] text-slate-600 leading-snug">Untuk membuka <strong>Laporan Laba/Omzet, COD Kurir, Titipan, & Pengaturan Toko</strong>.</p>
+                                </div>
+
+                                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                    <label class="block text-xs font-bold text-slate-800 uppercase">📦 PIN Tambah / Edit Produk</label>
+                                    <input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="setting-staff-pin" required placeholder="1111" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm font-mono font-bold tracking-widest">
+                                    <p class="text-[11px] text-slate-600 leading-snug">Diminta setiap kali staf ingin <strong>menambah, mengedit stok/harga, atau menghapus produk</strong>.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-1">
+                                <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                                    <input type="checkbox" id="setting-require-product-pin" class="w-4 h-4 accent-indigo-600" checked>
+                                    <span>Wajibkan PIN saat Tambah / Edit / Hapus Produk</span>
+                                </label>
+                                <button type="submit" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl text-xs transition shadow-sm">
+                                    Simpan PIN Keamanan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
 
                     <!-- Business Template Switcher -->
                     <div class="card-box bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
@@ -909,7 +1016,7 @@
                 </div>
                 <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
                     <p class="font-bold text-indigo-900 mb-1">💡 Cara Paling Pasti Tanpa Sinyal Sama Sekali:</p>
-                    <p class="text-indigo-800">Klik tombol <strong>"Unduh File Offline (.HTML)"</strong> di menu Toko & App, lalu buka file tersebut dari File Manager HP Anda menggunakan Chrome.</p>
+                    <p class="text-indigo-800">Klik tombol <strong>"Unduh 3 File Hosting PWA"</strong> di menu Toko & App, lalu upload ke-3 filenya ke Netlify/Vercel.</p>
                 </div>
             </div>
             <button onclick="closeModal('modal-install-guide')" class="btn-primary w-full py-3 bg-indigo-600 text-white font-bold rounded-xl text-xs">Mengerti</button>
@@ -1060,7 +1167,7 @@
 
     <!-- ==================== MODAL: TAMBAH / EDIT PRODUK ==================== -->
     <div id="modal-product" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                 <h3 id="product-modal-title" class="text-lg font-bold text-slate-900">Tambah Produk Baru</h3>
                 <button onclick="closeModal('modal-product')" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
@@ -1097,26 +1204,26 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Stok Tersedia</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Stok Tersedia (Unit)</label>
                     <input type="number" id="prod-stock" required min="0" placeholder="50" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
-                <!-- Consignment (Penitipan Barang) Option -->
+                <!-- Consignment Option -->
                 <div class="p-3.5 bg-indigo-50/70 rounded-xl border border-indigo-200 space-y-2.5">
-                    <label class="flex items-center gap-2.5 cursor-pointer">
+                    <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-indigo-900">
                         <input type="checkbox" id="prod-is-consignment" onchange="toggleConsignmentInput()" class="w-4 h-4 accent-indigo-600">
-                        <span class="text-xs font-bold text-indigo-900">🤝 Ini Barang Titipan Orang Lain (Konsinyasi)</span>
+                        <span>🤝 Ini Barang Titipan Orang Lain (Konsinyasi)</span>
                     </label>
-                    <div id="consignment-owner-box" class="hidden">
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Nama Pemilik / Penitip Barang</label>
-                        <input type="text" id="prod-consignor-name" placeholder="Contoh: Bu Siti (Kue Basah)" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold">
-                        <p class="text-[11px] text-slate-500 mt-1">Harga Modal di atas otomatis dihitung sebagai <strong>setoran per unit ke penitip</strong>.</p>
+                    <div id="consignment-owner-box" class="hidden space-y-1.5 pt-1">
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase">Nama Penitip / Pemilik Barang</label>
+                        <input type="text" id="prod-consignor-name" placeholder="Contoh: Bu Ani - Kue Basah" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold">
+                        <p class="text-[11px] text-slate-500 leading-snug">*Isi kolom "Harga Modal / Setor Penitip" di atas dengan harga wajib setor ke penitip per unit.</p>
                     </div>
                 </div>
 
                 <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('modal-product')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">Batal</button>
-                    <button type="submit" class="btn-primary px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm shadow-md">Simpan Produk</button>
+                    <button type="button" onclick="closeModal('modal-product')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-md">💾 Simpan Produk</button>
                 </div>
             </form>
         </div>
@@ -1124,18 +1231,51 @@
 
     <!-- ==================== MODAL: KONFIRMASI RESET PABRIK ==================== -->
     <div id="modal-reset-confirm" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <div class="text-center space-y-2">
-                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto font-bold">⚠️</div>
-                <h3 class="text-lg font-bold text-slate-900">Kosongkan Semua Data?</h3>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                    Seluruh riwayat transaksi dan daftar produk akan dihapus bersih agar siap diisi data toko baru.
-                </p>
-            </div>
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">⚠️</div>
+            <h3 class="text-lg font-bold text-slate-900">Kosongkan Semua Data?</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+                Tindakan ini akan menghapus seluruh daftar produk dan riwayat transaksi di perangkat ini. Pastikan Anda sudah mengunduh file backup jika diperlukan.
+            </p>
             <div class="grid grid-cols-2 gap-2 pt-2">
                 <button onclick="closeModal('modal-reset-confirm')" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs">Batal</button>
                 <button onclick="executeFactoryReset()" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-xs">Ya, Kosongkan</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: VERIFIKASI PIN (OWNER / PRODUK) ==================== -->
+    <div id="modal-pin-verify" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[90] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-center">
+            <div id="pin-modal-icon" class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mx-auto font-bold shadow-sm">
+                🔐
+            </div>
+            <div>
+                <span id="pin-modal-role-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Akses Terkunci</span>
+                <h3 id="pin-modal-title" class="text-lg font-extrabold text-slate-900 mt-1.5">Masukkan PIN</h3>
+                <p id="pin-modal-subtitle" class="text-xs text-slate-500 mt-1">Masukkan PIN untuk melanjutkan tindakan ini.</p>
+            </div>
+
+            <form onsubmit="submitPinVerification(event)" class="space-y-3">
+                <input type="password" inputmode="numeric" maxlength="6" id="pin-verify-input" required placeholder="••••" class="w-full px-4 py-3 border-2 border-slate-300 rounded-2xl text-center text-2xl font-mono font-extrabold tracking-[0.5em] focus:border-indigo-600">
+                
+                <p id="pin-verify-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 py-2 px-3 rounded-xl border border-rose-200">
+                    ❌ PIN salah! Silakan coba lagi.
+                </p>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-pin-verify')" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">
+                        Batal
+                    </button>
+                    <button type="submit" class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-md">
+                        Buka Akses
+                    </button>
+                </div>
+            </form>
+
+            <p id="pin-default-hint" class="text-[10px] text-slate-400">
+                PIN Default: Owner (1234) • Produk (1111)
+            </p>
         </div>
     </div>
 
@@ -1144,6 +1284,221 @@
         <span id="toast-icon">✅</span>
         <span id="toast-message">Notifikasi</span>
     </div>
+
+    <!-- Firebase Cloud Sync Engine (Email/Password Auth + Real-Time Firestore) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithCustomToken, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kasirpro-umkm-default';
+        let db = null;
+        let auth = null;
+        let currentCloudUser = null;
+        let unsubscribeCloudStore = null;
+        let isApplyingRemoteUpdate = false;
+        let cloudAuthMode = 'login';
+
+        async function initCloudBackend() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user && !user.isAnonymous && user.email) {
+                        currentCloudUser = user;
+                        updateCloudUserUI(user);
+                        attachRealtimeStoreSync(user.uid);
+                    } else {
+                        currentCloudUser = null;
+                        if (unsubscribeCloudStore) {
+                            unsubscribeCloudStore();
+                            unsubscribeCloudStore = null;
+                        }
+                        updateCloudUserUI(null);
+                    }
+                });
+            } catch (err) {
+                console.warn('Mode lokal aktif (Cloud tidak terkonfigurasi):', err);
+            }
+        }
+
+        function updateCloudUserUI(user) {
+            const sidebarLabel = document.getElementById('sidebar-cloud-user-label');
+            const sidebarBtn = document.getElementById('sidebar-cloud-btn');
+            const settingsDesc = document.getElementById('settings-cloud-status-desc');
+            const settingsActionBtn = document.getElementById('settings-cloud-action-btn');
+            const settingsLogoutBtn = document.getElementById('settings-cloud-logout-btn');
+
+            if (user && user.email) {
+                if (sidebarLabel) sidebarLabel.textContent = `👤 ${user.email}`;
+                if (sidebarBtn) sidebarBtn.innerHTML = `<span>☁️</span> Tersinkron (${user.email.split('@')[0]})`;
+                if (settingsDesc) settingsDesc.innerHTML = `Terhubung ke akun <strong>${user.email}</strong>. Semua perubahan produk, stok, COD, dan transaksi otomatis tersimpan ke cloud dan bisa diakses dari HP/Laptop mana saja.`;
+                if (settingsActionBtn) settingsActionBtn.innerHTML = `🔄 Sinkronkan Sekarang`;
+                if (settingsLogoutBtn) settingsLogoutBtn.classList.remove('hidden');
+            } else {
+                if (sidebarLabel) sidebarLabel.textContent = `Belum login akun cloud`;
+                if (sidebarBtn) sidebarBtn.innerHTML = `<span>🔐</span> Login / Sinkron Cloud`;
+                if (settingsDesc) settingsDesc.textContent = `Masuk dengan Email & Password agar data produk, stok, dan transaksi tersimpan di cloud dan bisa diakses dari HP/Laptop mana saja.`;
+                if (settingsActionBtn) settingsActionBtn.innerHTML = `🔐 Login / Daftar Akun Cloud`;
+                if (settingsLogoutBtn) settingsLogoutBtn.classList.add('hidden');
+            }
+        }
+
+        function attachRealtimeStoreSync(uid) {
+            if (!db || !uid) return;
+            if (unsubscribeCloudStore) unsubscribeCloudStore();
+
+            const storeDocRef = doc(db, 'artifacts', appId, 'users', uid, 'store_data', 'main_state');
+            unsubscribeCloudStore = onSnapshot(storeDocRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const remote = snapshot.data();
+                    isApplyingRemoteUpdate = true;
+                    try {
+                        if (remote.storeSettings) {
+                            window.storeSettings = { ...window.storeSettings, ...JSON.parse(remote.storeSettings) };
+                        }
+                        if (remote.products) {
+                            window.products = JSON.parse(remote.products);
+                        }
+                        if (remote.transactions) {
+                            window.transactions = JSON.parse(remote.transactions);
+                        }
+                        window.persistLocalOnly();
+                        window.loadSettingsToForm();
+                        window.syncCategoryOptions();
+                        window.renderPosProducts();
+                        window.renderInventoryTable();
+                        window.renderReports();
+                    } finally {
+                        isApplyingRemoteUpdate = false;
+                    }
+                } else {
+                    window.pushStateToCloud();
+                }
+            }, (error) => {
+                console.error('Sync listener error:', error);
+            });
+        }
+
+        window.pushStateToCloud = async function() {
+            if (!db || !currentCloudUser || isApplyingRemoteUpdate) return;
+            try {
+                const storeDocRef = doc(db, 'artifacts', appId, 'users', currentCloudUser.uid, 'store_data', 'main_state');
+                await setDoc(storeDocRef, {
+                    email: currentCloudUser.email,
+                    storeSettings: JSON.stringify(window.storeSettings),
+                    products: JSON.stringify(window.products),
+                    transactions: JSON.stringify(window.transactions),
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (err) {
+                console.error('Gagal menyimpan ke cloud:', err);
+            }
+        };
+
+        window.openCloudAuthModal = function() {
+            if (currentCloudUser && currentCloudUser.email) {
+                window.pushStateToCloud();
+                window.showToast(`Data berhasil disinkronkan ke ${currentCloudUser.email}!`);
+                return;
+            }
+            document.getElementById('cloud-auth-error').classList.add('hidden');
+            document.getElementById('cloud-auth-modal').classList.remove('hidden');
+        };
+
+        window.closeCloudAuthModal = function() {
+            document.getElementById('cloud-auth-modal').classList.add('hidden');
+        };
+
+        window.switchCloudAuthMode = function(mode) {
+            cloudAuthMode = mode;
+            const loginTab = document.getElementById('auth-tab-login');
+            const regTab = document.getElementById('auth-tab-register');
+            const submitBtn = document.getElementById('cloud-auth-submit-btn');
+            document.getElementById('cloud-auth-error').classList.add('hidden');
+
+            if (mode === 'login') {
+                loginTab.className = 'py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition';
+                regTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                submitBtn.textContent = '☁️ Masuk & Sinkronkan Data';
+            } else {
+                regTab.className = 'py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition';
+                loginTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                submitBtn.textContent = '✨ Buat Akun Cloud & Simpan Data';
+            }
+        };
+
+        window.handleCloudAuthSubmit = async function(e) {
+            e.preventDefault();
+            if (!auth) {
+                window.showToast('Layanan Cloud belum tersedia di mode file lokal.', 'error');
+                return;
+            }
+            const email = document.getElementById('cloud-auth-email').value.trim();
+            const password = document.getElementById('cloud-auth-password').value;
+            const errBox = document.getElementById('cloud-auth-error');
+            const submitBtn = document.getElementById('cloud-auth-submit-btn');
+
+            errBox.classList.add('hidden');
+            submitBtn.disabled = true;
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Memproses...';
+
+            try {
+                if (cloudAuthMode === 'register') {
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    currentCloudUser = cred.user;
+                    await window.pushStateToCloud();
+                    window.closeCloudAuthModal();
+                    window.showToast(`Akun ${email} berhasil dibuat & data tersimpan di Cloud!`);
+                } else {
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    currentCloudUser = cred.user;
+                    window.closeCloudAuthModal();
+                    window.showToast(`Selamat datang kembali, ${email}!`);
+                }
+            } catch (err) {
+                let msg = 'Gagal memproses akun. Periksa kembali email & password.';
+                if (err.code === 'auth/email-already-in-use') msg = 'Email ini sudah terdaftar. Silakan pilih tab Masuk (Login).';
+                else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'Email atau password salah.';
+                else if (err.code === 'auth/weak-password') msg = 'Password minimal 6 karakter.';
+                else if (err.code === 'auth/invalid-email') msg = 'Format email tidak valid.';
+                errBox.textContent = msg;
+                errBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        };
+
+        window.logoutCloudAccount = async function() {
+            if (!auth) return;
+            await signOut(auth);
+            window.showToast('Berhasil keluar dari akun Cloud (Data lokal tetap aman).');
+        };
+
+        initCloudBackend();
+    </script>
 
     <!-- JavaScript Application Logic -->
     <script>
@@ -1173,16 +1528,6 @@
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-
-        function downloadStandaloneOfflineApp() {
-            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            triggerSingleDownload(
-                `KasirPro_${(storeSettings.name || 'UMKM').replace(/\s+/g, '_')}_Offline.html`,
-                htmlContent,
-                'text/html;charset=utf-8'
-            );
-            showToast('File Aplikasi Offline (.HTML) berhasil diunduh!');
         }
 
         function downloadPwaHostingBundle() {
@@ -1461,17 +1806,25 @@ self.addEventListener('fetch', (e) => {
             businessType: "cafe",
             logoType: "emoji",
             logoEmoji: "🏪",
-            logoData: ""
+            logoData: "",
+            ownerPin: "1234",
+            staffProductPin: "1111",
+            requireProductPin: true
         };
 
         const DEFAULT_PRODUCTS = BUSINESS_PRESETS.cafe.products;
 
-        let storeSettings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-        let products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        let transactions = [];
+        window.storeSettings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+        window.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        window.transactions = [];
+        let storeSettings = window.storeSettings;
+        let products = window.products;
+        let transactions = window.transactions;
         let cart = [];
         let selectedPaymentMethod = 'Tunai';
         let currentReceiptText = '';
+        let isOwnerSessionUnlocked = false;
+        let pendingPinContext = null;
 
         function loadFromOfflineStorage() {
             try {
@@ -1479,18 +1832,40 @@ self.addEventListener('fetch', (e) => {
                 const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
                 const savedTx = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
 
-                if (savedSettings) storeSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
-                if (savedProducts) products = JSON.parse(savedProducts);
-                if (savedTx) transactions = JSON.parse(savedTx);
+                if (savedSettings) {
+                    storeSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+                    window.storeSettings = storeSettings;
+                }
+                if (savedProducts) {
+                    products = JSON.parse(savedProducts);
+                    window.products = products;
+                }
+                if (savedTx) {
+                    transactions = JSON.parse(savedTx);
+                    window.transactions = transactions;
+                }
             } catch (e) {}
         }
 
-        function persistAllData() {
+        window.persistLocalOnly = function() {
+            storeSettings = window.storeSettings;
+            products = window.products;
+            transactions = window.transactions;
             try {
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(storeSettings));
                 localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
                 localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions));
             } catch (e) {}
+        };
+
+        function persistAllData() {
+            window.storeSettings = storeSettings;
+            window.products = products;
+            window.transactions = transactions;
+            window.persistLocalOnly();
+            if (typeof window.pushStateToCloud === 'function') {
+                window.pushStateToCloud();
+            }
         }
 
         function formatRupiah(amount) {
@@ -1562,7 +1937,110 @@ self.addEventListener('fetch', (e) => {
             if (el) el.classList.add('hidden');
         }
 
+        function requestPinAccess(type, title, subtitle, onSuccess) {
+            if (isOwnerSessionUnlocked) {
+                onSuccess();
+                return;
+            }
+            if (type === 'product' && storeSettings.requireProductPin === false) {
+                onSuccess();
+                return;
+            }
+
+            pendingPinContext = { type, onSuccess };
+            const iconEl = document.getElementById('pin-modal-icon');
+            const badgeEl = document.getElementById('pin-modal-role-badge');
+            const titleEl = document.getElementById('pin-modal-title');
+            const subEl = document.getElementById('pin-modal-subtitle');
+            const inputEl = document.getElementById('pin-verify-input');
+            const errEl = document.getElementById('pin-verify-error');
+
+            if (type === 'owner') {
+                iconEl.textContent = '👑';
+                badgeEl.textContent = 'Area Khusus Owner';
+                badgeEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+            } else {
+                iconEl.textContent = '📦';
+                badgeEl.textContent = 'Otorisasi Produk & Stok';
+                badgeEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700';
+            }
+
+            titleEl.textContent = title;
+            subEl.textContent = subtitle;
+            inputEl.value = '';
+            errEl.classList.add('hidden');
+            document.getElementById('modal-pin-verify').classList.remove('hidden');
+            setTimeout(() => inputEl.focus(), 100);
+        }
+
+        function submitPinVerification(e) {
+            e.preventDefault();
+            if (!pendingPinContext) return;
+            const entered = document.getElementById('pin-verify-input').value.trim();
+            const errEl = document.getElementById('pin-verify-error');
+
+            const ownerPin = String(storeSettings.ownerPin || '1234');
+            const staffPin = String(storeSettings.staffProductPin || '1111');
+
+            let isValid = false;
+            if (pendingPinContext.type === 'owner') {
+                if (entered === ownerPin) {
+                    isValid = true;
+                    isOwnerSessionUnlocked = true;
+                    updateOwnerLockBadges();
+                }
+            } else if (pendingPinContext.type === 'product') {
+                if (entered === staffPin || entered === ownerPin) {
+                    isValid = true;
+                    if (entered === ownerPin) {
+                        isOwnerSessionUnlocked = true;
+                        updateOwnerLockBadges();
+                    }
+                }
+            }
+
+            if (isValid) {
+                const callback = pendingPinContext.onSuccess;
+                pendingPinContext = null;
+                closeModal('modal-pin-verify');
+                callback();
+            } else {
+                errEl.classList.remove('hidden');
+                document.getElementById('pin-verify-input').value = '';
+                document.getElementById('pin-verify-input').focus();
+            }
+        }
+
+        function updateOwnerLockBadges() {
+            const repBadge = document.getElementById('lock-badge-reports');
+            const setBadge = document.getElementById('lock-badge-settings');
+            const icon = isOwnerSessionUnlocked ? '🔓' : '🔒';
+            if (repBadge) repBadge.textContent = icon;
+            if (setBadge) setBadge.textContent = icon;
+        }
+
+        function lockOwnerSessionNow() {
+            isOwnerSessionUnlocked = false;
+            updateOwnerLockBadges();
+            switchTab('pos');
+            showToast('Sesi Owner dikunci kembali. Akses Laporan & Pengaturan terlindungi.');
+        }
+
         function switchTab(tabName) {
+            if ((tabName === 'reports' || tabName === 'settings') && !isOwnerSessionUnlocked) {
+                const label = tabName === 'reports' ? 'Laporan Keuangan, COD & Titipan' : 'Pengaturan Toko & PIN';
+                requestPinAccess(
+                    'owner',
+                    'Verifikasi PIN Owner',
+                    `Masukkan PIN Owner untuk membuka menu ${label}.`,
+                    () => executeSwitchTab(tabName)
+                );
+                return;
+            }
+            executeSwitchTab(tabName);
+        }
+
+        function executeSwitchTab(tabName) {
             document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
@@ -1977,6 +2455,17 @@ self.addEventListener('fetch', (e) => {
         }
 
         function openProductModal(productId = null) {
+            const actionTitle = productId ? 'PIN Edit Produk & Stok' : 'PIN Tambah Produk Baru';
+            const actionSub = productId 
+                ? 'Masukkan PIN Produk atau PIN Owner untuk mengubah data produk.' 
+                : 'Masukkan PIN Produk atau PIN Owner untuk menambah barang baru.';
+
+            requestPinAccess('product', actionTitle, actionSub, () => {
+                openProductModalUnlocked(productId);
+            });
+        }
+
+        function openProductModalUnlocked(productId = null) {
             const title = document.getElementById('product-modal-title');
             if (productId) {
                 const p = products.find(item => item.id === productId);
@@ -2040,11 +2529,18 @@ self.addEventListener('fetch', (e) => {
         }
 
         function deleteProduct(productId) {
-            products = products.filter(p => p.id !== productId);
-            persistAllData();
-            renderInventoryTable();
-            renderPosProducts();
-            showToast('Produk telah dihapus');
+            requestPinAccess(
+                'product',
+                'PIN Hapus Produk',
+                'Masukkan PIN Produk atau PIN Owner untuk menghapus barang ini.',
+                () => {
+                    products = products.filter(p => p.id !== productId);
+                    persistAllData();
+                    renderInventoryTable();
+                    renderPosProducts();
+                    showToast('Produk telah dihapus');
+                }
+            );
         }
 
         function switchReportSubTab(subName) {
@@ -2275,6 +2771,9 @@ self.addEventListener('fetch', (e) => {
             const elFooter = document.getElementById('setting-receipt-footer');
             const elNavName = document.getElementById('nav-store-name');
             const presetSelect = document.getElementById('setting-business-preset');
+            const elOwnerPin = document.getElementById('setting-owner-pin');
+            const elStaffPin = document.getElementById('setting-staff-pin');
+            const elReqProdPin = document.getElementById('setting-require-product-pin');
 
             if (elName) elName.value = storeSettings.name;
             if (elAddr) elAddr.value = storeSettings.address;
@@ -2284,7 +2783,28 @@ self.addEventListener('fetch', (e) => {
             if (presetSelect && storeSettings.businessType) {
                 presetSelect.value = storeSettings.businessType;
             }
+            if (elOwnerPin) elOwnerPin.value = storeSettings.ownerPin || '1234';
+            if (elStaffPin) elStaffPin.value = storeSettings.staffProductPin || '1111';
+            if (elReqProdPin) elReqProdPin.checked = storeSettings.requireProductPin !== false;
             applyStoreLogoToUI();
+        }
+
+        function savePinSecuritySettings(e) {
+            e.preventDefault();
+            const newOwnerPin = document.getElementById('setting-owner-pin').value.trim();
+            const newStaffPin = document.getElementById('setting-staff-pin').value.trim();
+            const requireProdPin = document.getElementById('setting-require-product-pin').checked;
+
+            if (newOwnerPin.length < 4 || newStaffPin.length < 4) {
+                showToast('PIN minimal harus 4 digit angka!', 'error');
+                return;
+            }
+
+            storeSettings.ownerPin = newOwnerPin;
+            storeSettings.staffProductPin = newStaffPin;
+            storeSettings.requireProductPin = requireProdPin;
+            persistAllData();
+            showToast('PIN Owner & PIN Produk berhasil diperbarui!');
         }
 
         function saveStoreSettings(e) {
