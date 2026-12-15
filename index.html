@@ -206,6 +206,7 @@
         .bg-amber-50 { background-color: #fffbeb; }
         .bg-amber-100 { background-color: #fef3c7; }
         .bg-amber-500 { background-color: #f59e0b; }
+        .bg-amber-600 { background-color: #d97706; }
         .bg-rose-50 { background-color: #fff1f2; }
         .bg-rose-100 { background-color: #ffe4e6; }
         .bg-rose-500 { background-color: #f43f5e; }
@@ -249,6 +250,8 @@
         .border-indigo-300 { border-color: #a5b4fc; }
         .border-indigo-600 { border-color: #4f46e5; }
         .border-amber-200 { border-color: #fde68a; }
+        .border-amber-300 { border-color: #fcd34d; }
+        .border-emerald-200 { border-color: #a7f3d0; }
         .border-rose-200 { border-color: #fecdd3; }
 
         .rounded { border-radius: 0.25rem; }
@@ -348,20 +351,69 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-    <!-- ==================== LICENSE ACTIVATION LOCK SCREEN ==================== -->
-    <div id="license-lock-screen" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
-            <div class="text-center space-y-2">
-                <div class="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-3xl mx-auto shadow-lg">
+    <!-- ==================== LICENSE & TRIAL ACTIVATION LOCK SCREEN ==================== -->
+    <div id="license-lock-screen" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 my-auto">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-md">
                     🔐
                 </div>
-                <h2 class="text-xl font-extrabold text-slate-900">Aktivasi Lisensi Aplikasi</h2>
-                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                    Masukkan <strong>Nama Usaha / Toko</strong> dan <strong>Kode Lisensi</strong> resmi untuk membuka akses penuh aplikasi kasir.
+                <button type="button" id="btn-close-lock-modal" onclick="closeLicenseModalDuringTrial()" class="hidden px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl text-xs">
+                    ✕ Kembali ke Trial
+                </button>
+            </div>
+
+            <div class="space-y-1.5">
+                <h2 id="lock-screen-title" class="text-xl font-extrabold text-slate-900">Mulai Trial Gratis atau Aktivasi Pro</h2>
+                <p id="lock-screen-subtitle" class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                    Coba penuh seluruh fitur selama <strong>7 Hari Gratis</strong>, atau masukkan <strong>Kode Lisensi Pro</strong> untuk akses selamanya.
                 </p>
             </div>
 
-            <form onsubmit="verifyAndActivateLicense(event)" class="space-y-4">
+            <!-- Alert if Trial Expired -->
+            <div id="trial-expired-banner" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-800 text-xs space-y-1">
+                <p class="font-bold">⏳ Masa Trial Gratis 7 Hari Telah Berakhir</p>
+                <p class="leading-relaxed">Semua data produk & transaksi Anda tetap aman tersimpan. Masukkan <strong>Kode Lisensi Pro</strong> di bawah ini untuk melanjutkan usaha Anda.</p>
+            </div>
+
+            <!-- Mode Switcher: Trial vs Pro License -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl" id="lock-mode-tabs">
+                <button type="button" id="tab-lock-trial" onclick="switchLockScreenTab('trial')" class="py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition">
+                    🎁 Coba Gratis 7 Hari
+                </button>
+                <button type="button" id="tab-lock-pro" onclick="switchLockScreenTab('pro')" class="py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                    👑 Aktivasi Kode Pro
+                </button>
+            </div>
+
+            <!-- FORM 1: START FREE TRIAL -->
+            <form id="form-start-trial" onsubmit="startFreeTrialMode(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Usaha / Toko Anda</label>
+                    <input type="text" id="trial-input-store" required placeholder="Contoh: Kedai Kopi Senja" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Bidang Usaha (Template Otomatis)</label>
+                    <select id="trial-input-business-type" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="cafe">☕ Kafe, Resto & Kuliner</option>
+                        <option value="bengkel">🔧 Bengkel Motor / Mobil & Sparepart</option>
+                        <option value="konter">📱 Konter HP, Pulsa & Aksesoris</option>
+                        <option value="kelontong">🛒 Toko Kelontong / Minimarket</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition text-sm">
+                    🚀 Mulai Trial Gratis 7 Hari Sekarang
+                </button>
+
+                <p class="text-[11px] text-center text-slate-400">
+                    Tanpa kartu kredit • Data trial otomatis terbawa saat upgrade ke Pro.
+                </p>
+            </form>
+
+            <!-- FORM 2: ACTIVATE PRO LICENSE -->
+            <form id="form-activate-pro" onsubmit="verifyAndActivateLicense(event)" class="hidden space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Usaha / Toko</label>
                     <input type="text" id="lic-input-store" required placeholder="Sesuai yang terdaftar di lisensi" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -378,7 +430,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Kode Lisensi</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Kode Lisensi Pro</label>
                     <input type="text" id="lic-input-key" required placeholder="Contoh: KPRO-XXXX-XXXX-XXXX" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm font-mono font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
@@ -387,15 +439,9 @@
                 </div>
 
                 <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition text-sm">
-                    🔓 Aktifkan Aplikasi Sekarang
+                    👑 Aktifkan Lisensi Pro Permanen
                 </button>
             </form>
-
-            <div class="pt-3 border-t border-slate-100 text-center">
-                <p class="text-[11px] text-slate-400">
-                    Lisensi berlaku selamanya di perangkat ini & berjalan 100% offline.
-                </p>
-            </div>
         </div>
     </div>
 
@@ -471,6 +517,17 @@
                 <strong>💡 Cara Kerja:</strong> Data toko Anda tetap tersimpan lokal (bisa dipakai 100% offline), dan otomatis ter-backup ke database PostgreSQL Supabase setiap kali online sehingga bisa dibuka di HP/Laptop lain dengan Email & Password yang sama.
             </div>
         </div>
+    </div>
+
+    <!-- Top Trial Status Banner (Shown only during Trial Mode) -->
+    <div id="trial-active-top-banner" class="hidden bg-amber-600 text-white px-4 py-2.5 flex items-center justify-between gap-3 text-xs z-50">
+        <div class="flex items-center gap-2">
+            <span class="text-base">⏳</span>
+            <span id="trial-remaining-text">Mode Trial Gratis: <strong>Sisa 7 Hari</strong></span>
+        </div>
+        <button onclick="openUpgradeProModal()" class="px-3 py-1.5 bg-white text-amber-800 font-extrabold rounded-lg hover:bg-amber-50 transition shadow-sm flex-shrink-0">
+            👑 Upgrade Pro
+        </button>
     </div>
 
     <!-- Top Install App Banner -->
@@ -847,7 +904,7 @@
                 <div class="max-w-2xl mx-auto space-y-6">
                     <div>
                         <h2 class="text-2xl font-bold text-slate-900">Pengaturan Toko & Aplikasi</h2>
-                        <p class="text-sm text-slate-500">Sesuaikan identitas UMKM, hubungkan Supabase Cloud, dan simpan file offline.</p>
+                        <p class="text-sm text-slate-500">Sesuaikan identitas UMKM, status lisensi Pro, Supabase Cloud, dan file offline.</p>
                     </div>
 
                     <!-- Install & Download Standalone Offline App Card -->
@@ -879,7 +936,12 @@
                     <form onsubmit="saveStoreSettings(event)" class="card-box bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                             <h3 class="font-bold text-slate-800">Identitas Toko (White-Label)</h3>
-                            <span id="badge-license-status" class="text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">✓ Lisensi Aktif</span>
+                            <div class="flex items-center gap-2">
+                                <span id="badge-license-status" class="text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">✓ Lisensi Pro Aktif</span>
+                                <button type="button" id="btn-settings-upgrade-pro" onclick="openUpgradeProModal()" class="hidden text-[11px] font-bold bg-indigo-600 text-white px-2.5 py-1 rounded-full hover:bg-indigo-700 transition">
+                                    👑 Upgrade Pro
+                                </button>
+                            </div>
                         </div>
 
                         <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3">
@@ -1337,12 +1399,13 @@
         <span id="toast-message">Notifikasi</span>
     </div>
 
-    <!-- JavaScript Application Logic + Supabase Cloud Sync Engine -->
+    <!-- JavaScript Application Logic + Trial 7 Hari + Supabase Cloud Sync Engine -->
     <script>
         // =========================================================================
         // KREDENSIAL SUPABASE TERPASANG PERMANEN UNTUK SEMUA PEMBELI
         const EMBEDDED_SUPABASE_URL = "https://sekjiccbhlhxrripvdrn.supabase.co";
         const EMBEDDED_SUPABASE_ANON_KEY = "sb_publishable_ocVGWznQbaMvKus8DztlUw_1_dAqpNh";
+        const TRIAL_DURATION_DAYS = 7; // Durasi trial gratis sebelum berlangganan Pro
         // =========================================================================
 
         const SUPABASE_CONFIG_KEY = 'kasirpro_supabase_config_v1';
@@ -1514,6 +1577,7 @@
                     transactions = row.transactions;
                 }
                 persistLocalOnly();
+                checkLicenseStatus();
                 loadSettingsToForm();
                 syncCategoryOptions();
                 renderPosProducts();
@@ -1731,7 +1795,7 @@
                 ]
             };
 
-            const swContent = `const CACHE_NAME = 'kasirpro-umkm-offline-v8';
+            const swContent = `const CACHE_NAME = 'kasirpro-umkm-offline-v9';
 const APP_FILES = ['./', 'index.html', 'manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -1839,10 +1903,12 @@ self.addEventListener('fetch', (e) => {
             SETTINGS: 'kasirpro_offline_settings_v1',
             PRODUCTS: 'kasirpro_offline_products_v1',
             TRANSACTIONS: 'kasirpro_offline_transactions_v1',
-            LICENSE: 'kasirpro_offline_license_v1'
+            LICENSE: 'kasirpro_offline_license_v1',
+            TRIAL: 'kasirpro_offline_trial_v1'
         };
 
         const LICENSE_SECRET_SALT = "KASIRPRO_UMKM_2026_MASTER_SECRET";
+        let isCurrentlyInTrial = false;
 
         function generateExpectedLicenseHash(storeName) {
             const normalized = storeName.trim().toUpperCase().replace(/\s+/g, '');
@@ -1861,21 +1927,153 @@ self.addEventListener('fetch', (e) => {
             return `KPRO-${part1}-${part2}-${check}`;
         }
 
+        function switchLockScreenTab(tab) {
+            const tabTrial = document.getElementById('tab-lock-trial');
+            const tabPro = document.getElementById('tab-lock-pro');
+            const formTrial = document.getElementById('form-start-trial');
+            const formPro = document.getElementById('form-activate-pro');
+
+            if (tab === 'trial') {
+                tabTrial.className = 'py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition';
+                tabPro.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                formTrial.classList.remove('hidden');
+                formPro.classList.add('hidden');
+            } else {
+                tabPro.className = 'py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition';
+                tabTrial.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                formPro.classList.remove('hidden');
+                formTrial.classList.add('hidden');
+            }
+        }
+
+        function openUpgradeProModal() {
+            const lockScreen = document.getElementById('license-lock-screen');
+            const closeBtn = document.getElementById('btn-close-lock-modal');
+            const licStoreInput = document.getElementById('lic-input-store');
+            const licBizSelect = document.getElementById('lic-input-business-type');
+
+            if (licStoreInput && storeSettings.name) licStoreInput.value = storeSettings.name;
+            if (licBizSelect && storeSettings.businessType) licBizSelect.value = storeSettings.businessType;
+
+            switchLockScreenTab('pro');
+            if (isCurrentlyInTrial && closeBtn) {
+                closeBtn.classList.remove('hidden');
+            }
+            lockScreen.classList.remove('hidden');
+        }
+
+        function closeLicenseModalDuringTrial() {
+            if (isCurrentlyInTrial) {
+                document.getElementById('license-lock-screen').classList.add('hidden');
+            }
+        }
+
         function checkLicenseStatus() {
             const lockScreen = document.getElementById('license-lock-screen');
+            const trialTopBanner = document.getElementById('trial-active-top-banner');
+            const trialRemainingText = document.getElementById('trial-remaining-text');
+            const settingsBadge = document.getElementById('badge-license-status');
+            const settingsUpgradeBtn = document.getElementById('btn-settings-upgrade-pro');
+            const expiredBanner = document.getElementById('trial-expired-banner');
+            const lockModeTabs = document.getElementById('lock-mode-tabs');
+
+            // 1. Cek apakah sudah memiliki Lisensi Pro Permanen
             try {
                 const savedLic = localStorage.getItem(STORAGE_KEYS.LICENSE);
-                if (savedLic) {
-                    const parsed = JSON.parse(savedLic);
-                    const expected = generateExpectedLicenseHash(parsed.storeName || '');
-                    if (parsed.key === expected) {
+                const licObj = savedLic ? JSON.parse(savedLic) : storeSettings.proLicense;
+                if (licObj && licObj.key) {
+                    const expected = generateExpectedLicenseHash(licObj.storeName || '');
+                    if (licObj.key === expected) {
+                        isCurrentlyInTrial = false;
                         lockScreen.classList.add('hidden');
-                        return true;
+                        if (trialTopBanner) trialTopBanner.classList.add('hidden');
+                        if (settingsBadge) {
+                            settingsBadge.textContent = '✓ Lisensi Pro Aktif';
+                            settingsBadge.className = 'text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full';
+                        }
+                        if (settingsUpgradeBtn) settingsUpgradeBtn.classList.add('hidden');
+                        return 'pro';
                     }
                 }
             } catch (e) {}
+
+            // 2. Cek apakah sedang dalam masa Trial Gratis
+            try {
+                const savedTrial = localStorage.getItem(STORAGE_KEYS.TRIAL);
+                const trialStartedAt = savedTrial ? JSON.parse(savedTrial).startedAt : storeSettings.trialStartedAt;
+
+                if (trialStartedAt) {
+                    const elapsedMs = Date.now() - Number(trialStartedAt);
+                    const totalTrialMs = TRIAL_DURATION_DAYS * 24 * 60 * 60 * 1000;
+                    const remainingMs = totalTrialMs - elapsedMs;
+
+                    if (remainingMs > 0) {
+                        isCurrentlyInTrial = true;
+                        const remainingDays = Math.ceil(remainingMs / (24 * 60 * 60 * 1000));
+                        lockScreen.classList.add('hidden');
+                        if (trialTopBanner) trialTopBanner.classList.remove('hidden');
+                        if (trialRemainingText) {
+                            trialRemainingText.innerHTML = `Mode Trial Gratis: <strong>Sisa ${remainingDays} Hari</strong> (${storeSettings.name})`;
+                        }
+                        if (settingsBadge) {
+                            settingsBadge.textContent = `⏳ Trial (Sisa ${remainingDays} Hari)`;
+                            settingsBadge.className = 'text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full';
+                        }
+                        if (settingsUpgradeBtn) settingsUpgradeBtn.classList.remove('hidden');
+                        return 'trial';
+                    } else {
+                        // Masa trial habis -> kunci & arahkan ke tab aktivasi kode Pro
+                        isCurrentlyInTrial = false;
+                        if (trialTopBanner) trialTopBanner.classList.add('hidden');
+                        if (expiredBanner) expiredBanner.classList.remove('hidden');
+                        if (lockModeTabs) lockModeTabs.classList.add('hidden');
+                        document.getElementById('btn-close-lock-modal').classList.add('hidden');
+                        document.getElementById('lic-input-store').value = storeSettings.name || '';
+                        switchLockScreenTab('pro');
+                        lockScreen.classList.remove('hidden');
+                        return 'expired';
+                    }
+                }
+            } catch (e) {}
+
+            // 3. Pengguna baru pertama kali membuka -> tampilkan pilihan Trial 7 Hari atau Aktivasi Pro
+            isCurrentlyInTrial = false;
+            if (trialTopBanner) trialTopBanner.classList.add('hidden');
+            if (expiredBanner) expiredBanner.classList.add('hidden');
+            if (lockModeTabs) lockModeTabs.classList.remove('hidden');
+            document.getElementById('btn-close-lock-modal').classList.add('hidden');
+            switchLockScreenTab('trial');
             lockScreen.classList.remove('hidden');
-            return false;
+            return 'new';
+        }
+
+        function startFreeTrialMode(e) {
+            e.preventDefault();
+            const storeInput = document.getElementById('trial-input-store').value.trim();
+            const businessType = document.getElementById('trial-input-business-type').value;
+            if (!storeInput) return;
+
+            const startedAt = Date.now();
+            try {
+                localStorage.setItem(STORAGE_KEYS.TRIAL, JSON.stringify({
+                    storeName: storeInput,
+                    startedAt: startedAt
+                }));
+            } catch (err) {}
+
+            storeSettings.name = storeInput;
+            storeSettings.businessType = businessType;
+            storeSettings.trialStartedAt = startedAt;
+            products = JSON.parse(JSON.stringify((BUSINESS_PRESETS[businessType] || BUSINESS_PRESETS.cafe).products));
+            persistAllData();
+
+            checkLicenseStatus();
+            loadSettingsToForm();
+            syncCategoryOptions();
+            renderPosProducts();
+            renderInventoryTable();
+            renderReports();
+            showToast(`Trial Gratis ${TRIAL_DURATION_DAYS} Hari dimulai untuk ${storeInput}!`);
         }
 
         function verifyAndActivateLicense(e) {
@@ -1889,21 +2087,28 @@ self.addEventListener('fetch', (e) => {
 
             const expectedKey = generateExpectedLicenseHash(storeInput);
             if (keyInput === expectedKey) {
+                const licPayload = {
+                    storeName: storeInput,
+                    key: keyInput,
+                    activatedAt: new Date().toISOString()
+                };
                 try {
-                    localStorage.setItem(STORAGE_KEYS.LICENSE, JSON.stringify({
-                        storeName: storeInput,
-                        key: keyInput,
-                        activatedAt: new Date().toISOString()
-                    }));
+                    localStorage.setItem(STORAGE_KEYS.LICENSE, JSON.stringify(licPayload));
                 } catch (err) {}
 
+                const wasInTrial = isCurrentlyInTrial || !!storeSettings.trialStartedAt;
                 storeSettings.name = storeInput;
                 storeSettings.businessType = businessType;
-                products = JSON.parse(JSON.stringify((BUSINESS_PRESETS[businessType] || BUSINESS_PRESETS.cafe).products));
+                storeSettings.proLicense = licPayload;
+
+                // Jika sebelumnya belum punya produk (bukan upgrade dari trial), isi template produk
+                if (!wasInTrial && products.length === 0) {
+                    products = JSON.parse(JSON.stringify((BUSINESS_PRESETS[businessType] || BUSINESS_PRESETS.cafe).products));
+                }
                 persistAllData();
                 
                 errorEl.classList.add('hidden');
-                document.getElementById('license-lock-screen').classList.add('hidden');
+                checkLicenseStatus();
 
                 try {
                     loadSettingsToForm();
@@ -1913,7 +2118,7 @@ self.addEventListener('fetch', (e) => {
                     renderReports();
                 } catch (uiErr) {}
 
-                showToast(`Lisensi aktif untuk ${storeInput}!`);
+                showToast(`Selamat! Lisensi Pro aktif permanen untuk ${storeInput}!`);
             } else {
                 errorEl.classList.remove('hidden');
             }
@@ -1981,7 +2186,9 @@ self.addEventListener('fetch', (e) => {
             logoData: "",
             ownerPin: "1234",
             staffProductPin: "1111",
-            requireProductPin: true
+            requireProductPin: true,
+            trialStartedAt: null,
+            proLicense: null
         };
 
         const DEFAULT_PRODUCTS = BUSINESS_PRESETS.cafe.products;
